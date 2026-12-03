@@ -1,6 +1,6 @@
 {
     "key": "group_6afcc622f1994",
-    "title": "Therapy Options",
+    "title": "Preview Options",
     "fields": [
         {
             "key": "field_6afcc6239917f",
@@ -60,6 +60,13 @@
                 "operator": "==",
                 "value": "therapy"
             }
+        ],
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "package"
+            }
         ]
     ],
     "menu_order": 0,
@@ -79,5 +86,5 @@
             "json"
         ]
     },
-    "modified": 1794956598
+    "modified": 1796310337
 }

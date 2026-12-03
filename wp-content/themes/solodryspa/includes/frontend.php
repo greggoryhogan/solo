@@ -388,6 +388,10 @@ function solo_page_content() {
 		echo '<section class="solo-section therapies-gap"></section>';
 		therapies_list(false);
 	}
+	if(get_post_type() == 'package') {
+		echo '<section class="solo-section therapies-gap"></section>';
+		packages_list(false);
+	}
 }
 
 function therapies_list($show_desc = true) {
@@ -398,9 +402,10 @@ function therapies_list($show_desc = true) {
 	$therapies = get_posts( array('post_type' => 'therapy', 'numberposts' => -1, 'fields' => 'ids') );
     if(!empty($therapies)) {
         echo '<section class="container therapy-container solo-section">';
-            //four therapies
-            echo '<h2>'.get_field('therapy_heading').'</h2>';
-            echo '<div>'.get_field('therapy_content').'</div>';
+            if(is_home()) {
+				echo '<h2>'.get_field('therapy_heading').'</h2>';
+				echo '<div>'.get_field('therapy_content').'</div>';
+			}
             echo '<div class="row therapies solo-section-content">';
                 foreach ($therapies as $therapy) {
 					$description = get_field('description', $therapy);
@@ -425,6 +430,49 @@ function therapies_list($show_desc = true) {
 							}
 							echo '">Learn more&nbsp;&raquo;</div>';
 						if($therapy == $current) {
+							echo '</div>';
+						} else {
+                        	echo '</a>';
+						}
+                    echo '</div>';
+                }
+            echo '</div>';
+        echo '</section>';
+    }
+}
+
+function packages_list($show_desc = true) {
+	$current = 0;
+	if(get_post_type() == 'package') {
+		$current = get_the_ID();
+	}
+	$packages = get_posts( array('post_type' => 'package', 'numberposts' => -1, 'fields' => 'ids') );
+    if(!empty($packages)) {
+        echo '<section class="container therapy-container solo-section">';
+            echo '<div class="row therapies solo-section-content">';
+                foreach ($packages as $package) {
+					$description = get_field('description', $package);
+                    $preview_image = get_field('preview_image', $package);
+                    $title = get_the_title($package);
+                    echo '<div class="col-6 col-lg-3 maintain-mobile-grid therapy-column">';
+						if($package == $current) {
+							echo '<div class="therapy is-current">';
+						} else {
+                        	echo '<a href="'.get_permalink($package).'" class="therapy">';
+						}
+                            echo '<div class="feature">';
+                                echo wp_get_attachment_image( $preview_image, 'large', false, array( 'loading' => 'lazy' ) );
+                                echo '<h3 class="h6 font-fahkwang">'.$title.'</h3>';
+                            echo '</div>';
+							if($show_desc) {
+                            	echo '<div class="description">'.$description.'</div>';
+							}
+                            echo '<div class="learn-more';
+							if($show_desc) {
+								echo ' border-top';
+							}
+							echo '">Learn more&nbsp;&raquo;</div>';
+						if($package == $current) {
 							echo '</div>';
 						} else {
                         	echo '</a>';

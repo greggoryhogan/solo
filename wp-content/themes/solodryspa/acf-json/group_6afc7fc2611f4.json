@@ -334,6 +334,13 @@
                 "operator": "==",
                 "value": "therapy"
             }
+        ],
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "package"
+            }
         ]
     ],
     "menu_order": 0,
@@ -353,5 +360,5 @@
             "json"
         ]
     },
-    "modified": 1794970052
+    "modified": 1796310126
 }
