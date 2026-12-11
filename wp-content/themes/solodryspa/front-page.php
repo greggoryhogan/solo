@@ -9,6 +9,16 @@ if ( post_password_required( $post )) {
     echo '<section class="container solo-section">';
         echo solo_page_title();
     echo '</section>';
+    
+    $introduction_content = get_field('introduction_content');
+    if($introduction_content) {
+        echo '<section class="solo-section margin-sm fs-md">';
+            echo '<div class="container page-container">';
+                echo wpautop($introduction_content);
+            echo '</div>';
+        echo '</section>';
+    }
+
     echo '<section class="mailing-list solo-section">';
         //mailing list
         $background = get_field('mailing_list_background');
@@ -24,6 +34,15 @@ if ( post_password_required( $post )) {
             ?> <!--<form action="https://squareup.com/outreach/Ynrv6n/subscribe" method="POST" target="_blank"><input type="email" name="email_address" placeholder="Your Email Address" style="height: 38px; padding: 0 16px; font-size: 14px; border: 1px solid #bec3c8; border-radius: 3px; margin-right: 8px; font-family: 'Helvetica Neue', Helvetica, sans-serif;"><input type="hidden" name="embed" value="true"><button type="submit" style="cursor: pointer; background-color: #040406; color: white; height: 40px; border: 0; border-radius: 3px; font-size: 14px; padding: 0 16px; font-family: 'Helvetica Neue', Helvetica, sans-serif; font-weight: 500;">Join Now</button></form>--> <?php 
         echo '</div>';
     echo '</section>';
+
+    $content_after_mailing_list = get_field('content_after_mailing_list');
+    if($content_after_mailing_list) {
+        echo '<section class="solo-section margin-sm fs-md">';
+            echo '<div class="container page-container">';
+                echo wpautop($content_after_mailing_list);
+            echo '</div>';
+        echo '</section>';
+    }
     
     therapies_list();
     
