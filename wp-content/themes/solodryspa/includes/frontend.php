@@ -59,6 +59,11 @@ function solo_head() {
 	//viewport
 	echo '<meta name="viewport" content="width=device-width, initial-scale=1.0">';
 
+	$custom_css = get_field('custom_css');
+	if($custom_css != '') {
+		echo '<style type="text/css">'.$custom_css.'</style>';
+	}
+
 }
 
 function solo_wp_nav_menu( $location = 'main-menu', $args = array() ) {	
@@ -300,6 +305,36 @@ function solo_square_signup($button_text = 'Join the Waitlist', $confirmation = 
 	<?php
 }
 
+add_shortcode('solo_square_signup_form', 'solo_square_signup_shortcode');
+function solo_square_signup_shortcode($user_atts = array()) {
+	$default_atts = array(
+        'button_text' => 'Join the Waitlist',
+        'confirmation' => 'Thank you for subscribing to our waitlist!',
+		'align' => 'center'
+
+    );
+    $atts = shortcode_atts( $default_atts, $user_atts, 'solo' );
+	$align = $atts['align'];
+	ob_start();
+	echo '<div class="mailing-list solo-section">';
+	echo '<div class="container full-width-container is-shortcode align-'.$align.'">';
+	solo_square_signup($atts['button_text'], $atts['confirmation']);
+	echo '</div>';
+	echo '</div>';
+	return ob_get_clean();
+}
+
+add_shortcode('solo_button', 'solo_button_shortcode');
+function solo_button_shortcode($user_atts = array()) {
+	$default_atts = array(
+        'text' => '',
+        'link' => '',
+		'target' => '_self'
+    );
+    $atts = shortcode_atts( $default_atts, $user_atts, 'solo' );
+	return '<a href="'.$atts['link'].'" target="'.$atts['target'].'" class="solo-btn is-shortcode">'.$atts['text'].'</a>';
+}
+
 add_filter( 'wp_get_attachment_image_attributes', function( $attr ) {
 	if ( in_array( 'solo-gallery-image', explode( ' ', $attr['class'] ?? '' ), true ) ) {
 		// The portrait crop can scale the source by height while sizes="auto" measures the box width.
@@ -317,12 +352,13 @@ function solo_page_content() {
 			$link = get_sub_field('cta');
 			$image = get_sub_field('image');
 			$image_position = get_sub_field('position');
+			$container_width = get_sub_field('container_width');
 			if($image != '' && $image_position == 'background') {
 				echo '<section class="solo-section margin-sm has-bg-img">';
 					echo '<div class="solo-img-bg">';
 						echo wp_get_attachment_image($image, 'full', false, array( 'loading' => 'lazy' ) );
 					echo '</div>';
-					echo '<div class="container">';
+					echo '<div class="container container-size-'.$container_width.'">';
 						if($heading != '') {
 							echo '<h2 class="">'.$heading.'</h2>';
 						}
@@ -339,7 +375,7 @@ function solo_page_content() {
 				echo '</section>';
 			} else {
 				echo '<section class="solo-section margin-sm">';
-					echo '<div class="container page-container">';
+					echo '<div class="container page-container container-size-'.$container_width.'">';
 						if($heading != '') {
 							echo '<h2 class="">'.$heading.'</h2>';
 						}
@@ -483,3 +519,4 @@ function packages_list($show_desc = true) {
         echo '</section>';
     }
 }
+

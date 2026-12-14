@@ -68,3 +68,38 @@
     });
     toggle.hidden = false;
 })();
+
+document.querySelectorAll('table').forEach((table) => {
+    if (table.closest('.solo-table-scroll')) {
+        return;
+    }
+
+    const [header, ...rows] = table.rows;
+    const headings = header ? Array.from(header.cells) : [];
+    const labels = headings.map(cell => cell.textContent.trim());
+    const hasHeader = table.tHead
+        ? table.tHead.rows.length === 1 && table.tHead.rows[0] === header
+        : headings.every(cell => cell.tagName === 'TH' && cell.scope !== 'row');
+    const isSimpleRow = row => row.cells.length === labels.length &&
+        Array.from(row.cells).every(cell => cell.colSpan === 1 && cell.rowSpan === 1);
+
+    if (hasHeader && labels.length > 1 && labels.slice(1).every(Boolean) &&
+        rows.length && isSimpleRow(header) && rows.every(isSimpleRow) &&
+        !table.querySelector('table')) {
+        table.classList.add('solo-table-stack');
+        header.classList.add('solo-table-head');
+        rows.forEach(row => {
+            Array.from(row.cells).forEach((cell, index) => {
+                if (labels[index]) {
+                    cell.dataset.soloLabel = labels[index];
+                }
+            });
+        });
+        return;
+    }
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'solo-table-scroll';
+    table.before(wrapper);
+    wrapper.append(table);
+});

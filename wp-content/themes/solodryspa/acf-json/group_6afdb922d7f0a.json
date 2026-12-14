@@ -223,6 +223,57 @@
                     "create_options": 0,
                     "save_options": 0,
                     "parent_repeater": "field_6afdb9237e6cc"
+                },
+                {
+                    "key": "field_6b206e6d2b445",
+                    "label": "Style",
+                    "name": "",
+                    "aria-label": "",
+                    "type": "tab",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "placement": "top",
+                    "endpoint": 0,
+                    "selected": 0,
+                    "parent_repeater": "field_6afdb9237e6cc"
+                },
+                {
+                    "key": "field_6b206e752b446",
+                    "label": "Container Width",
+                    "name": "container_width",
+                    "aria-label": "",
+                    "type": "select",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "default": "Default",
+                        "narrow": "Narrow"
+                    },
+                    "default_value": "default",
+                    "return_format": "value",
+                    "multiple": 0,
+                    "allow_null": 0,
+                    "allow_in_bindings": 0,
+                    "ui": 0,
+                    "ajax": 0,
+                    "placeholder": "",
+                    "create_options": 0,
+                    "save_options": 0,
+                    "allow_custom": 0,
+                    "search_placeholder": "",
+                    "parent_repeater": "field_6afdb9237e6cc"
                 }
             ]
         }
@@ -255,5 +306,5 @@
             "json"
         ]
     },
-    "modified": 1795029505
+    "modified": 1797287927
 }
