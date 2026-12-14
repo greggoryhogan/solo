@@ -38,7 +38,7 @@
             "allow_in_bindings": 0,
             "tabs": "all",
             "toolbar": "basic",
-            "media_upload": 0,
+            "media_upload": 1,
             "delay": 0
         },
         {
@@ -189,7 +189,7 @@
             "allow_in_bindings": 0,
             "tabs": "all",
             "toolbar": "basic",
-            "media_upload": 0,
+            "media_upload": 1,
             "delay": 0
         },
         {
@@ -412,5 +412,5 @@
             "json"
         ]
     },
-    "modified": 1797026357
+    "modified": 1797262117
 }
