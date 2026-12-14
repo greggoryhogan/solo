@@ -1054,3 +1054,29 @@ footer {
         }
     }
 }
+@media (min-width: 768px) {
+    .alignleft {
+        display: inline;
+        float: left;
+        margin-right: 1.5rem; /* Adds space between the element and wrapping text */
+        margin-bottom: 1.5rem;
+    }
+    .alignright {
+        display: inline;
+        float: right;
+        margin-left: 1.5rem; /* Adds space between the element and wrapping text */
+        margin-bottom: 1.5rem;
+    }
+    .aligncenter {
+        margin: 0 auto 1.5rem;
+    }
+}
+@media (max-width: 767px) {
+    .alignleft, 
+    .alignright,
+    .aligncenter {
+        display: block;
+        width: 100%;
+        margin-bottom: 1.5rem;
+    }
+}
