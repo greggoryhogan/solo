@@ -70,11 +70,8 @@
 })();
 
 document.querySelectorAll('table').forEach((table) => {
-    if (table.closest('.solo-table-scroll')) {
-        return;
-    }
-
-    const [header, ...rows] = table.rows;
+    // Ignore empty spacer rows when matching cells to column headers.
+    const [header, ...rows] = Array.from(table.rows).filter(row => row.cells.length);
     const headings = header ? Array.from(header.cells) : [];
     const labels = headings.map(cell => cell.textContent.trim());
     const hasHeader = table.tHead
@@ -95,6 +92,10 @@ document.querySelectorAll('table').forEach((table) => {
                 }
             });
         });
+        return;
+    }
+
+    if (table.closest('.solo-table-scroll')) {
         return;
     }
 

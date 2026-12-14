@@ -1154,6 +1154,10 @@ table {
             clip-path: inset(50%);
         }
 
+        tr:not(:has(> td, > th)) {
+            display: none;
+        }
+
         tr:not(.solo-table-head) {
             background: #0e0d0b;
             padding: .5rem 1rem;

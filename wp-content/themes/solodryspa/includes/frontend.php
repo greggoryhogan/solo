@@ -41,7 +41,7 @@ function solo_scripts() {
 	$dir = SOLO_URL.'/wp-content/themes/solodryspa/assets';
 	wp_enqueue_style( 'solo-fonts', 'https://use.typekit.net/pzx0ris.css', false, $version, 'all' );
 	wp_enqueue_style( 'solo', $dir.'/css/main.css', false, filemtime( get_theme_file_path( 'assets/css/main.css' ) ), 'all' );
-	wp_enqueue_script( 'solo', $dir.'/js/site.min.js', array(), $version, true );
+	wp_enqueue_script( 'solo', $dir.'/js/site.min.js', array(), filemtime( get_theme_file_path( 'assets/js/site.min.js' ) ), true );
 }
 
 add_action('wp_head', 'solo_head');
