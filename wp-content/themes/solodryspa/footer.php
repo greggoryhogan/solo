@@ -22,6 +22,10 @@
                     if($phone != '') {
                         echo '<li class="phone"><a href="'.$phone['url'].'" title="Call us at '.$phone['title'].'">'.$phone['title'].'</a></li>';
                     }
+                    $email = get_field('email', 'option');
+                    if($email != '') {
+                        echo '<li class="email"><a href="mailto:'.$email.'" title="Email us us at '.$email.'">'.$email.'</a></li>';
+                    }
                     $directions = get_field('directions', 'option');
                     if($directions != '') {
                         echo '<li class="directions"><a href="'.$directions['url'].'" title="'.$directions['title'].'" target="_blank">'.$directions['title'].'</a></li>';

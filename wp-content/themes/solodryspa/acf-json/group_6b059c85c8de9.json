@@ -81,6 +81,27 @@
             "allow_in_bindings": 0
         },
         {
+            "key": "field_6b27ecb774e60",
+            "label": "Email",
+            "name": "email",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "hello@solodryspa.com",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
             "key": "field_6b05a2b7d34c5",
             "label": "Directions",
             "name": "directions",
@@ -311,5 +332,5 @@
             "json"
         ]
     },
-    "modified": 1795532559
+    "modified": 1797778630
 }
